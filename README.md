@@ -92,11 +92,11 @@ correto por subdomínio, prefira um deploy dedicado com `VITE_OFICINA`.
 
 Variáveis de ambiente (veja `.env.example`):
 
-| Variável              | Para quê                                                                                                                                    |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `VITE_OFICINA`        | Build dedicado a uma oficina (opcional)                                                                                                     |
-| `VITE_OFICINA_PADRAO` | Oficina da raiz `/` no modo multi-oficina (opcional)                                                                                        |
-| `VITE_SITE_URL`       | URL pública, ex.: `https://orcamento.biomacode.com.br`. Deixa o `og:image` absoluto. Na Vercel e na Netlify é detectada sozinha se omitida. |
+| Variável              | Para quê                                                                                                                                                                                             |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_OFICINA`        | Build dedicado a uma oficina (opcional)                                                                                                                                                              |
+| `VITE_OFICINA_PADRAO` | Oficina da raiz `/` no modo multi-oficina (opcional)                                                                                                                                                 |
+| `VITE_SITE_URL`       | URL pública, ex.: `https://biomacode.com.br/agenda-oficina`. Deixa o `og:image` absoluto e, se tiver subpasta, define o prefixo dos arquivos. Na Vercel e na Netlify é detectada sozinha se omitida. |
 
 ### Vercel
 
@@ -109,6 +109,21 @@ Variáveis de ambiente (veja `.env.example`):
 1. Importe o repositório. `netlify.toml` (build `npm run build`, publish `dist`) e
    `public/_redirects` já estão prontos.
 2. Mesmas opções: multi-oficina por rota ou um site por oficina com `VITE_OFICINA`.
+
+### Hospedagem comum (FTP / Apache), inclusive em subpasta
+
+1. Gere o build com a URL final. Se ela tiver subpasta, o caminho vira o prefixo de todos os arquivos:
+
+   ```bash
+   VITE_SITE_URL=https://biomacode.com.br/agenda-oficina npm run build
+   ```
+
+2. Envie **o conteúdo** de `dist/` (não a pasta em si) para a pasta `agenda-oficina` do site, incluindo
+   o arquivo oculto `.htaccess` (alguns clientes de FTP escondem arquivos que começam com ponto).
+3. Links: `https://biomacode.com.br/agenda-oficina/o/<slug>/`. Para a própria
+   `/agenda-oficina/` abrir uma oficina, adicione `VITE_OFICINA_PADRAO=<slug>` no build.
+
+Se mudar a subpasta, gere o build de novo com a nova `VITE_SITE_URL`.
 
 ## Design
 

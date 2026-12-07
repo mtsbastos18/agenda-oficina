@@ -59,7 +59,7 @@ export function oficinaHtml(): Plugin {
   const injetar = (html: string, cfg: OficinaConfig, caminho: string) =>
     html.replace(
       BLOCO,
-      `${INICIO}\n    ${gerarHead(cfg, { siteUrl: urlDoSite(env), caminho })}\n    ${FIM}`,
+      `${INICIO}\n    ${gerarHead(cfg, { siteUrl: urlDoSite(env), caminho, base: config.base })}\n    ${FIM}`,
     );
 
   return {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolveOficina } from '../config/resolveOficina';
+import { caminhoSemBase, resolveOficina } from '../config/resolveOficina';
 
 const base = {
   hostname: 'orcamento.exemplo.com.br',
@@ -48,5 +48,18 @@ describe('resolveOficina', () => {
   });
   it('usa a oficina padrão como último recurso', () => {
     expect(resolveOficina({ ...base, padraoSlug: 'garagem-do-ze' })?.origem).toBe('padrao');
+  });
+});
+
+describe('caminhoSemBase', () => {
+  it('remove a subpasta do início do caminho', () => {
+    expect(caminhoSemBase('/agenda-oficina/o/x/', '/agenda-oficina/')).toBe('/o/x/');
+    expect(caminhoSemBase('/agenda-oficina/', '/agenda-oficina/')).toBe('/');
+    expect(caminhoSemBase('/agenda-oficina', '/agenda-oficina/')).toBe('/');
+  });
+  it('não mexe com base raiz, relativa ou prefixo parecido', () => {
+    expect(caminhoSemBase('/o/x/', '/')).toBe('/o/x/');
+    expect(caminhoSemBase('/o/x/', './')).toBe('/o/x/');
+    expect(caminhoSemBase('/agenda-oficina2/o/x', '/agenda-oficina/')).toBe('/agenda-oficina2/o/x');
   });
 });

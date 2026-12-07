@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Wizard } from './components/Wizard';
 import { SLUGS_OFICINAS, carregarOficina, carregarTodas } from './config/oficinas';
-import { resolveOficina, subdominioCandidato } from './config/resolveOficina';
+import { caminhoSemBase, resolveOficina, subdominioCandidato } from './config/resolveOficina';
 import type { OficinaConfig } from './config/types';
 import { definirContexto, trackEvent } from './lib/analytics';
 import { aplicarSeoRuntime } from './lib/seo';
@@ -12,7 +12,8 @@ type Estado =
 
 async function descobrirOficina(): Promise<OficinaConfig | null> {
   const envSlug = import.meta.env.VITE_OFICINA as string | undefined;
-  const { hostname, pathname, hash } = window.location;
+  const { hostname, hash } = window.location;
+  const pathname = caminhoSemBase(window.location.pathname, import.meta.env.BASE_URL);
 
   // Só carrega todas as configs se precisar mapear um subdomínio "apelido" (campo subdominios).
   let subdominios: Record<string, string> | undefined;

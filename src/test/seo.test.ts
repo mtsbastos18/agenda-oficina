@@ -13,6 +13,19 @@ describe('seo', () => {
     expect(head).toContain('"@type":"AutoRepair"');
   });
 
+  it('mantém a subpasta nas URLs absolutas e no favicon', () => {
+    const head = gerarHead(oficinaTeste, {
+      siteUrl: 'https://biomacode.com.br/agenda-oficina',
+      caminho: '/o/teste/',
+      base: '/agenda-oficina/',
+    });
+    expect(head).toContain('content="https://biomacode.com.br/agenda-oficina/o/teste/"');
+    expect(head).toContain(
+      `content="https://biomacode.com.br/agenda-oficina${oficinaTeste.ogImage ?? oficinaTeste.logo}"`,
+    );
+    expect(head).toContain(`<link rel="icon" href="/agenda-oficina${oficinaTeste.favicon}" />`);
+  });
+
   it('escapa conteúdo perigoso', () => {
     const cfg = { ...oficinaTeste, nome: 'A "B" </script><script>x' };
     const head = gerarHead(cfg);

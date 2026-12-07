@@ -1,0 +1,8 @@
+# Apache (hospedagem via FTP): qualquer endereço que não seja um arquivo real abre o app.
+# Caminho relativo: funciona na raiz do domínio ou numa subpasta (ex.: /agenda-oficina/).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . index.html [L]
+</IfModule>

@@ -27,7 +27,8 @@ export function descricaoPagina(cfg: OficinaConfig): string {
 
 function absoluta(caminho: string, siteUrl?: string): string {
   if (!siteUrl || /^https?:\/\//.test(caminho)) return caminho;
-  return new URL(caminho, siteUrl).toString();
+  // Concatena (em vez de new URL) para não perder a subpasta, ex.: https://x.com.br/agenda-oficina
+  return `${siteUrl.replace(/\/+$/, '')}/${caminho.replace(/^\/+/, '')}`;
 }
 
 export function schemaAutoRepair(cfg: OficinaConfig, siteUrl?: string): Record<string, unknown> {
@@ -75,9 +76,15 @@ export interface OpcoesHead {
   siteUrl?: string;
   /** Caminho da página, ex.: /o/garagem-do-ze/ */
   caminho?: string;
+  /** `base` do Vite, para o favicon em hospedagem por subpasta. */
+  base?: string;
 }
 
-export function gerarHead(cfg: OficinaConfig, { siteUrl, caminho = '/' }: OpcoesHead = {}): string {
+export function gerarHead(
+  cfg: OficinaConfig,
+  { siteUrl, caminho = '/', base = '/' }: OpcoesHead = {},
+): string {
+  const favicon = escAttr(urlPublica(cfg.favicon, base));
   const titulo = escAttr(tituloPagina(cfg));
   const desc = escAttr(descricaoPagina(cfg));
   const imagem = escAttr(absoluta(cfg.ogImage ?? cfg.logo, siteUrl));
@@ -85,8 +92,8 @@ export function gerarHead(cfg: OficinaConfig, { siteUrl, caminho = '/' }: Opcoes
     `<title>${titulo}</title>`,
     `<meta name="description" content="${desc}" />`,
     `<meta name="theme-color" content="${escAttr(cfg.cores.primaria)}" />`,
-    `<link rel="icon" href="${escAttr(cfg.favicon)}" />`,
-    `<link rel="apple-touch-icon" href="${escAttr(cfg.favicon)}" />`,
+    `<link rel="icon" href="${favicon}" />`,
+    `<link rel="apple-touch-icon" href="${favicon}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:locale" content="pt_BR" />`,
     `<meta property="og:site_name" content="${escAttr(cfg.nome)}" />`,

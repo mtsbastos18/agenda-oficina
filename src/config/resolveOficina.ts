@@ -58,6 +58,17 @@ export function resolveOficina(e: EntradaResolucao): ResolucaoOficina | null {
   return null;
 }
 
+/**
+ * Tira o `base` do Vite do início do caminho, para a rota funcionar em subpasta:
+ * ("/agenda-oficina/o/x/", "/agenda-oficina/") → "/o/x/".
+ */
+export function caminhoSemBase(pathname: string, base: string): string {
+  if (!base.startsWith('/') || base === '/') return pathname;
+  const prefixo = base.replace(/\/+$/, '');
+  if (pathname === prefixo) return '/';
+  return pathname.startsWith(`${prefixo}/`) ? pathname.slice(prefixo.length) : pathname;
+}
+
 /** Retorna o subdomínio candidato (se houver) — usado para decidir se vale carregar todas as configs. */
 export function subdominioCandidato(hostname: string): string | null {
   return primeiroRotulo(hostname);
