@@ -1,0 +1,135 @@
+@import '@fontsource-variable/plus-jakarta-sans';
+@import 'tailwindcss';
+
+/*
+ * Design system
+ * - Neutros frios (fundo #f4f5f8, superfícies brancas) para a cor da oficina ser a protagonista.
+ * - Cor da oficina chega por CSS variables (src/lib/tema.ts): usada em seleção, progresso e ação principal.
+ * - Cores semânticas fixas: verde WhatsApp na ação de envio; verde/âmbar/vermelho na urgência.
+ * - Raios generosos (16–28px), sombras suaves, alvos de toque ≥ 48px.
+ */
+:root {
+  --cor-primaria: #1f2937;
+  --cor-primaria-texto: #ffffff;
+  --cor-secundaria: #f59e0b;
+  --cor-secundaria-texto: #111827;
+}
+
+@theme inline {
+  --font-sans:
+    'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --color-primaria: var(--cor-primaria);
+  --color-primaria-texto: var(--cor-primaria-texto);
+  --color-primaria-suave: color-mix(in srgb, var(--cor-primaria) 7%, white);
+  --color-secundaria: var(--cor-secundaria);
+  --color-secundaria-texto: var(--cor-secundaria-texto);
+  --color-fundo: #f4f5f8;
+  --color-tinta: #0f172a;
+  --color-tinta-suave: #475569;
+  --color-borda: #e3e7ee;
+  --color-whatsapp: #25d366;
+  --shadow-cartao: 0 1px 2px rgb(15 23 42 / 0.04), 0 2px 8px -2px rgb(15 23 42 / 0.06);
+  --shadow-flutuante: 0 8px 30px -8px rgb(15 23 42 / 0.18);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-fundo font-sans text-tinta antialiased;
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+:focus-visible {
+  outline: 3px solid var(--cor-primaria);
+  outline-offset: 3px;
+}
+
+/* Campos já mostram o foco com o anel da cor da oficina. */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
+/* Remove o "x" e a lupa nativos do input de busca (usamos os nossos). */
+input[type='search']::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+/* Feedback de toque em tudo que é pressionável. */
+.pressionavel {
+  transition:
+    transform 120ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease;
+}
+.pressionavel:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-entrar {
+    animation: entrar 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .anim-voltar {
+    animation: voltar 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .anim-pop {
+    animation: pop 260ms cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+  }
+  .anim-subir {
+    animation: subir 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .anim-sucesso {
+    animation: pop 500ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+  }
+  .anim-sucesso::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 0 0 var(--cor-primaria);
+    animation: onda 1.4s ease-out 300ms both;
+  }
+  .barra-progresso {
+    transition: width 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+@keyframes voltar {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes onda {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--cor-primaria) 45%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 28px transparent;
+  }
+}
