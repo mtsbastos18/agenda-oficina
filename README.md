@@ -112,11 +112,9 @@ Variáveis de ambiente (veja `.env.example`):
 
 ### Hospedagem comum (FTP / Apache), inclusive em subpasta
 
-1. Gere o build com a URL final. Se ela tiver subpasta, o caminho vira o prefixo de todos os arquivos:
-
-   ```bash
-   VITE_SITE_URL=https://biomacode.com.br/agenda-oficina npm run build
-   ```
+1. Confira a URL final em `.env.production` (`VITE_SITE_URL=https://biomacode.com.br/agenda-oficina`) e
+   rode `npm run build`. Se a URL tiver subpasta, o caminho vira o prefixo de todos os arquivos.
+   Abra `dist/index.html` num editor: os scripts devem começar com `/agenda-oficina/assets/`.
 
 2. Envie **o conteúdo** de `dist/` (não a pasta em si) para a pasta `agenda-oficina` do site, incluindo
    o arquivo oculto `.htaccess` (alguns clientes de FTP escondem arquivos que começam com ponto).
@@ -175,7 +173,8 @@ npm run dev -- --host
 O terminal mostra um endereço `Network: http://192.168.x.x:5173/`. No celular, abra
 `http://192.168.x.x:5173/o/auto-center-silva/` e depois `/o/garagem-do-ze/` para ver a outra marca.
 
-**Versão de produção:** `npm run build && npm run preview`, porta 4173, mesmo esquema de URL.
+**Versão de produção:** `npm run build && npm run preview`, porta 4173, com a subpasta de `.env.production`
+(ex.: `http://localhost:4173/agenda-oficina/o/auto-center-silva/`).
 
 **Com o link real (testa também o preview no WhatsApp):** faça o deploy (Vercel/Netlify) e mande o
 link para você mesmo no WhatsApp.
